@@ -1,0 +1,884 @@
+{
+ "reports": [
+  {
+   "id": "g4m",
+   "subject": "Mathematics",
+   "grade": 4,
+   "short": "Grade 4 math",
+   "first": 2000,
+   "url": "https://nces.ed.gov/nationsreportcard/subject/publications/stt2024/pdf/2024219SC4.pdf",
+   "avg": 238,
+   "nation": 237,
+   "vsNation": "ns",
+   "trend": [
+    {
+     "y": 2000,
+     "v": 220,
+     "sig": true
+    },
+    {
+     "y": 2022,
+     "v": 234,
+     "sig": true
+    },
+    {
+     "y": 2024,
+     "v": 238
+    }
+   ],
+   "natTrend": [
+    {
+     "y": 2000,
+     "v": 224,
+     "sig": true
+    },
+    {
+     "y": 2022,
+     "v": 235,
+     "sig": true
+    },
+    {
+     "y": 2024,
+     "v": 237
+    }
+   ],
+   "prof": {
+    "now": 40,
+    "prev": 34,
+    "prevSig": true,
+    "first": 18,
+    "firstSig": true
+   },
+   "basic": {
+    "now": 76,
+    "prev": 74,
+    "prevSig": false,
+    "first": 59,
+    "firstSig": true
+   },
+   "bars": [
+    {
+     "label": "SC 2000",
+     "v": [
+      41,
+      41,
+      16,
+      2
+     ],
+     "s": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "avg": 220,
+     "avgSig": true
+    },
+    {
+     "label": "SC 2022",
+     "v": [
+      26,
+      40,
+      28,
+      6
+     ],
+     "s": [
+      0,
+      1,
+      1,
+      0
+     ],
+     "avg": 234,
+     "avgSig": true
+    },
+    {
+     "label": "SC 2024",
+     "v": [
+      24,
+      36,
+      31,
+      8
+     ],
+     "s": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "avg": 238,
+     "avgSig": false
+    },
+    {
+     "label": "Nation 2024",
+     "v": [
+      24,
+      36,
+      31,
+      9
+     ],
+     "s": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "avg": 237,
+     "avgSig": false,
+     "nation": true
+    }
+   ],
+   "states": {
+    "higherThanSC": [
+     "ND",
+     "WY",
+     "NH",
+     "MA",
+     "UT",
+     "FL",
+     "DoDEA"
+    ],
+    "scHigherThan": [
+     "AK",
+     "ME",
+     "OR",
+     "NV",
+     "WV",
+     "DE",
+     "DC",
+     "CA",
+     "AZ",
+     "AR",
+     "NM",
+     "OK"
+    ],
+    "counts": [
+     7,
+     32,
+     12
+    ]
+   },
+   "gaps": [
+    {
+     "k": "Black–White",
+     "g": 30,
+     "txt": "Black students scored 30 points lower than White students",
+     "then": "Not significantly different from the 2000 gap (30 points)",
+     "a": [
+      "White",
+      249
+     ],
+     "b": [
+      "Black",
+      219
+     ]
+    },
+    {
+     "k": "Hispanic–White",
+     "g": 19,
+     "txt": "Hispanic students scored 19 points lower than White students",
+     "then": "2000 not reported (reporting standards not met)",
+     "a": [
+      "White",
+      249
+     ],
+     "b": [
+      "Hispanic",
+      230
+     ]
+    },
+    {
+     "k": "Economic",
+     "g": 23,
+     "txt": "Economically disadvantaged students scored 23 points lower",
+     "then": "Not significantly different from the 2000 gap (26 points)",
+     "a": [
+      "Not econ. disadvantaged",
+      251
+     ],
+     "b": [
+      "Econ. disadvantaged",
+      229
+     ]
+    },
+    {
+     "k": "Gender",
+     "g": 4,
+     "txt": "Male students scored higher than female students by 4 points",
+     "then": "",
+     "a": [
+      "Male",
+      240
+     ],
+     "b": [
+      "Female",
+      236
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4r",
+   "subject": "Reading",
+   "grade": 4,
+   "short": "Grade 4 reading",
+   "first": 1998,
+   "url": "https://nces.ed.gov/nationsreportcard/subject/publications/stt2024/pdf/2024220SC4.pdf",
+   "avg": 215,
+   "nation": 214,
+   "vsNation": "ns",
+   "trend": [
+    {
+     "y": 1998,
+     "v": 209,
+     "sig": true
+    },
+    {
+     "y": 2022,
+     "v": 216
+    },
+    {
+     "y": 2024,
+     "v": 215
+    }
+   ],
+   "natTrend": [
+    {
+     "y": 1998,
+     "v": 213
+    },
+    {
+     "y": 2022,
+     "v": 216,
+     "sig": true
+    },
+    {
+     "y": 2024,
+     "v": 214
+    }
+   ],
+   "prof": {
+    "now": 32,
+    "prev": 32,
+    "prevSig": false,
+    "first": 22,
+    "firstSig": true
+   },
+   "basic": {
+    "now": 60,
+    "prev": 61,
+    "prevSig": false,
+    "first": 53,
+    "firstSig": true
+   },
+   "bars": [
+    {
+     "label": "SC 1998",
+     "v": [
+      47,
+      31,
+      18,
+      4
+     ],
+     "s": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "avg": 209,
+     "avgSig": true
+    },
+    {
+     "label": "SC 2022",
+     "v": [
+      39,
+      28,
+      24,
+      9
+     ],
+     "s": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "avg": 216,
+     "avgSig": false
+    },
+    {
+     "label": "SC 2024",
+     "v": [
+      40,
+      27,
+      23,
+      9
+     ],
+     "s": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "avg": 215,
+     "avgSig": false
+    },
+    {
+     "label": "Nation 2024",
+     "v": [
+      41,
+      29,
+      22,
+      8
+     ],
+     "s": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "avg": 214,
+     "avgSig": false,
+     "nation": true
+    }
+   ],
+   "states": {
+    "higherThanSC": [
+     "NH",
+     "MA",
+     "WY",
+     "IN",
+     "CO",
+     "DoDEA"
+    ],
+    "scHigherThan": [
+     "AK",
+     "ME",
+     "MI",
+     "OR",
+     "WV",
+     "DE",
+     "DC",
+     "AZ",
+     "AR",
+     "NM",
+     "OK"
+    ],
+    "counts": [
+     6,
+     34,
+     11
+    ]
+   },
+   "gaps": [
+    {
+     "k": "Black–White",
+     "g": 32,
+     "txt": "Black students scored 32 points lower than White students",
+     "then": "Not significantly different from the 1998 gap (29 points)",
+     "a": [
+      "White",
+      228
+     ],
+     "b": [
+      "Black",
+      196
+     ]
+    },
+    {
+     "k": "Hispanic–White",
+     "g": 23,
+     "txt": "Hispanic students scored 23 points lower than White students",
+     "then": "1998 not reported (reporting standards not met)",
+     "a": [
+      "White",
+      228
+     ],
+     "b": [
+      "Hispanic",
+      206
+     ]
+    },
+    {
+     "k": "Economic",
+     "g": 30,
+     "txt": "Economically disadvantaged students scored 30 points lower",
+     "then": "Not significantly different from the 1998 gap (29 points)",
+     "a": [
+      "Not econ. disadvantaged",
+      233
+     ],
+     "b": [
+      "Econ. disadvantaged",
+      203
+     ]
+    },
+    {
+     "k": "Gender",
+     "g": 9,
+     "txt": "Male students scored lower than female students by 9 points",
+     "then": "",
+     "a": [
+      "Female",
+      220
+     ],
+     "b": [
+      "Male",
+      210
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g8m",
+   "subject": "Mathematics",
+   "grade": 8,
+   "short": "Grade 8 math",
+   "first": 2000,
+   "url": "https://nces.ed.gov/nationsreportcard/subject/publications/stt2024/pdf/2024219SC8.pdf",
+   "avg": 268,
+   "nation": 272,
+   "vsNation": "lower",
+   "trend": [
+    {
+     "y": 2000,
+     "v": 265
+    },
+    {
+     "y": 2022,
+     "v": 269
+    },
+    {
+     "y": 2024,
+     "v": 268
+    }
+   ],
+   "natTrend": [
+    {
+     "y": 2000,
+     "v": 272
+    },
+    {
+     "y": 2022,
+     "v": 273
+    },
+    {
+     "y": 2024,
+     "v": 272
+    }
+   ],
+   "prof": {
+    "now": 24,
+    "prev": 22,
+    "prevSig": false,
+    "first": 17,
+    "firstSig": true
+   },
+   "basic": {
+    "now": 55,
+    "prev": 56,
+    "prevSig": false,
+    "first": 53,
+    "firstSig": false
+   },
+   "bars": [
+    {
+     "label": "SC 2000",
+     "v": [
+      47,
+      36,
+      15,
+      2
+     ],
+     "s": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "avg": 265,
+     "avgSig": false
+    },
+    {
+     "label": "SC 2022",
+     "v": [
+      44,
+      34,
+      17,
+      5
+     ],
+     "s": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "avg": 269,
+     "avgSig": false
+    },
+    {
+     "label": "SC 2024",
+     "v": [
+      45,
+      31,
+      18,
+      6
+     ],
+     "s": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "avg": 268,
+     "avgSig": false
+    },
+    {
+     "label": "Nation 2024",
+     "v": [
+      41,
+      32,
+      19,
+      8
+     ],
+     "s": [
+      1,
+      0,
+      0,
+      1
+     ],
+     "avg": 272,
+     "avgSig": true,
+     "nation": true
+    }
+   ],
+   "states": {
+    "higherThanSC": [
+     "ME",
+     "VT",
+     "NH",
+     "WA",
+     "MT",
+     "ND",
+     "MN",
+     "WI",
+     "MA",
+     "ID",
+     "WY",
+     "SD",
+     "IA",
+     "IL",
+     "IN",
+     "OH",
+     "PA",
+     "NJ",
+     "CT",
+     "CO",
+     "NE",
+     "UT",
+     "KS",
+     "TN",
+     "VA",
+     "NC",
+     "DoDEA"
+    ],
+    "scHigherThan": [
+     "AK",
+     "WV",
+     "DE",
+     "DC",
+     "NM",
+     "AL"
+    ],
+    "counts": [
+     27,
+     18,
+     6
+    ]
+   },
+   "gaps": [
+    {
+     "k": "Black–White",
+     "g": 36,
+     "txt": "Black students scored 36 points lower than White students",
+     "then": "Not significantly different from the 2000 gap (30 points)",
+     "a": [
+      "White",
+      283
+     ],
+     "b": [
+      "Black",
+      248
+     ]
+    },
+    {
+     "k": "Hispanic–White",
+     "g": 25,
+     "txt": "Hispanic students scored 25 points lower than White students",
+     "then": "2000 not reported (reporting standards not met)",
+     "a": [
+      "White",
+      283
+     ],
+     "b": [
+      "Hispanic",
+      259
+     ]
+    },
+    {
+     "k": "Economic",
+     "g": 30,
+     "txt": "Economically disadvantaged students scored 30 points lower",
+     "then": "Not significantly different from the 2000 gap (29 points)",
+     "a": [
+      "Not econ. disadvantaged",
+      286
+     ],
+     "b": [
+      "Econ. disadvantaged",
+      256
+     ]
+    },
+    {
+     "k": "Gender",
+     "g": null,
+     "txt": "Male and female averages were not significantly different",
+     "then": "",
+     "a": [
+      "Male",
+      268
+     ],
+     "b": [
+      "Female",
+      268
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g8r",
+   "subject": "Reading",
+   "grade": 8,
+   "short": "Grade 8 reading",
+   "first": 1998,
+   "url": "https://nces.ed.gov/nationsreportcard/subject/publications/stt2024/pdf/2024220SC8.pdf",
+   "avg": 254,
+   "nation": 257,
+   "vsNation": "lower",
+   "trend": [
+    {
+     "y": 1998,
+     "v": 255
+    },
+    {
+     "y": 2022,
+     "v": 254
+    },
+    {
+     "y": 2024,
+     "v": 254
+    }
+   ],
+   "natTrend": [
+    {
+     "y": 1998,
+     "v": 261,
+     "sig": true
+    },
+    {
+     "y": 2022,
+     "v": 259,
+     "sig": true
+    },
+    {
+     "y": 2024,
+     "v": 257
+    }
+   ],
+   "prof": {
+    "now": 26,
+    "prev": 27,
+    "prevSig": false,
+    "first": 22,
+    "firstSig": true
+   },
+   "basic": {
+    "now": 64,
+    "prev": 63,
+    "prevSig": false,
+    "first": 66,
+    "firstSig": false
+   },
+   "bars": [
+    {
+     "label": "SC 1998",
+     "v": [
+      34,
+      44,
+      21,
+      1
+     ],
+     "s": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "avg": 255,
+     "avgSig": false
+    },
+    {
+     "label": "SC 2022",
+     "v": [
+      37,
+      36,
+      24,
+      2
+     ],
+     "s": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "avg": 254,
+     "avgSig": false
+    },
+    {
+     "label": "SC 2024",
+     "v": [
+      36,
+      38,
+      23,
+      3
+     ],
+     "s": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "avg": 254,
+     "avgSig": false
+    },
+    {
+     "label": "Nation 2024",
+     "v": [
+      34,
+      37,
+      25,
+      4
+     ],
+     "s": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "avg": 257,
+     "avgSig": true,
+     "nation": true
+    }
+   ],
+   "states": {
+    "higherThanSC": [
+     "NH",
+     "WA",
+     "MT",
+     "ND",
+     "MN",
+     "WI",
+     "MA",
+     "RI",
+     "ID",
+     "WY",
+     "SD",
+     "IA",
+     "IL",
+     "IN",
+     "OH",
+     "PA",
+     "NJ",
+     "CT",
+     "CO",
+     "KY",
+     "MD",
+     "UT",
+     "TN",
+     "GA",
+     "HI",
+     "DoDEA"
+    ],
+    "scHigherThan": [
+     "AK",
+     "WV",
+     "DE",
+     "NM",
+     "OK"
+    ],
+    "counts": [
+     26,
+     20,
+     5
+    ]
+   },
+   "gaps": [
+    {
+     "k": "Black–White",
+     "g": 26,
+     "txt": "Black students scored 26 points lower than White students",
+     "then": "Not significantly different from the 1998 gap (25 points)",
+     "a": [
+      "White",
+      264
+     ],
+     "b": [
+      "Black",
+      238
+     ]
+    },
+    {
+     "k": "Hispanic–White",
+     "g": 17,
+     "txt": "Hispanic students scored 17 points lower than White students",
+     "then": "1998 not reported (reporting standards not met)",
+     "a": [
+      "White",
+      264
+     ],
+     "b": [
+      "Hispanic",
+      247
+     ]
+    },
+    {
+     "k": "Economic",
+     "g": 23,
+     "txt": "Economically disadvantaged students scored 23 points lower",
+     "then": "Not significantly different from the 1998 gap (26 points)",
+     "a": [
+      "Not econ. disadvantaged",
+      267
+     ],
+     "b": [
+      "Econ. disadvantaged",
+      244
+     ]
+    },
+    {
+     "k": "Gender",
+     "g": 12,
+     "txt": "Male students scored lower than female students by 12 points",
+     "then": "",
+     "a": [
+      "Female",
+      260
+     ],
+     "b": [
+      "Male",
+      248
+     ]
+    }
+   ]
+  }
+ ]
+}
