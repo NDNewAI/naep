@@ -35,7 +35,7 @@ The interpretation rules follow NCES guidance: [Interpreting NAEP Mathematics Re
 
 Notes on the presentation:
 
-- Trend charts plot only the first year shown, 2022 and 2024; years in between are not drawn.
+- Trend charts plot only the first year shown, 2022 and 2024; years in between are not drawn. Each chart opens zoomed in, which makes changes look steep; a zoom button shows the same points on NAEP's full 0–500 scale, where they look nearly flat. Neither view is the true size of a change: the significance test is what says whether a change is real.
 - The bell curves in the "Every score is an estimate" scene illustrate the idea of uncertainty and are not drawn to the reports' standard errors.
 - Colors follow the snapshot reports: warm gray, blue-gray, mid blue and navy for the achievement levels, and gold for South Carolina.
 

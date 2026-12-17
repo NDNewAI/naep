@@ -80,6 +80,8 @@ button{font:inherit;cursor:pointer}
 .fx.in{opacity:1;transform:none}
 .grow{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
 .grow.in{transform:none}
+.zbtn{position:absolute;right:10px;top:6px;height:46px;padding:0 18px;border-radius:23px;border:2px solid #16181d;background:#fff;color:#16181d;font:600 21px/1 'Red Hat Text';cursor:pointer;white-space:nowrap}
+.zbtn:hover{background:#f1f1ef}
 .pop{opacity:0;transform:scale(.6);transition:opacity .5s,transform .7s cubic-bezier(.3,1.5,.5,1)}
 .pop.in{opacity:1;transform:none}
 .tile{border-radius:22px;background:#fff;color:#16181d;border:2px solid #d0cbc3;padding:30px 30px}
@@ -188,31 +190,69 @@ function trendSVG(r, w, h) {
   const step = hi - lo > 30 ? 10 : 5;
   const XS = [150, w - 330, w - 110], top = 120, bot = h - 70;
   const Y = v => bot - (v - lo) / (hi - lo) * (bot - top);
-  let g = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">`;
+  const yv = (v, off = 0) => `data-v="${v}" data-off="${off}"`;
+  let g = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true" data-lo="${lo}" data-hi="${hi}" data-top="${top}" data-bot="${bot}">`;
   g += `<g class="fx" data-k="ax">`;
-  for (let v = lo; v <= hi; v += step) g += `<line x1="90" x2="${w - 30}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6e4df" stroke-width="2"/><text x="78" y="${Y(v) + 8}" text-anchor="end" font-size="23" fill="#555a63">${v}</text>`;
+  g += `<g data-grid="z">`;
+  for (let v = lo; v <= hi; v += step) g += `<line x1="90" x2="${w - 30}" y1="${Y(v)}" y2="${Y(v)}" ${yv(v)} stroke="#e6e4df" stroke-width="2"/><text x="78" y="${Y(v) + 8}" ${yv(v, 8)} text-anchor="end" font-size="23" fill="#555a63">${v}</text>`;
+  g += `</g><g data-grid="f" style="opacity:0">`;
+  for (let v = 0; v <= 500; v += 100) g += `<line x1="90" x2="${w - 30}" y1="${Y(v)}" y2="${Y(v)}" ${yv(v)} stroke="#e6e4df" stroke-width="2"/><text x="78" y="${Y(v) + 8}" ${yv(v, 8)} text-anchor="end" font-size="23" fill="#555a63">${v}</text>`;
+  g += `</g>`;
   r.trend.forEach((p, i) => g += `<text x="${XS[i]}" y="${h - 22}" text-anchor="middle" font-size="26" font-weight="700" fill="#000000">${p.y}</text>`);
   const bx = (XS[0] + XS[1]) / 2;
   g += `<text x="${bx}" y="${h - 22}" text-anchor="middle" font-size="21" fill="#555a63">years between not shown</text>`;
-  g += `<path d="M${bx - 14} ${bot + 12} l10 -22 M${bx + 2} ${bot + 12} l10 -22" stroke="#555a63" stroke-width="3"/>`;
-  g += `<text x="90" y="34" font-size="22" fill="#555a63">Average scale score (0–500 scale; axis does not start at 0)</text>`;
-  g += `<circle cx="${w - 470}" cy="${top - 46}" r="11" fill="#c9910d"/><text x="${w - 450}" y="${top - 38}" font-size="23" font-weight="600" fill="#000000">South Carolina</text>`;
-  g += `<rect x="${w - 268}" y="${top - 57}" width="22" height="22" fill="#fff" stroke="#000000" stroke-width="4"/><text x="${w - 236}" y="${top - 38}" font-size="23" font-weight="600" fill="#000000">Nation (public)</text>`;
+  g += `<path data-brk="1" d="M${bx - 14} ${bot + 12} l10 -22 M${bx + 2} ${bot + 12} l10 -22" stroke="#555a63" stroke-width="3"/>`;
+  g += `<text data-axl="1" x="90" y="34" font-size="22" fill="#555a63">Average score, zoomed in</text>`;
+  g += `<circle cx="100" cy="${top - 46}" r="11" fill="#c9910d"/><text x="120" y="${top - 38}" font-size="23" font-weight="600" fill="#000000">South Carolina</text>`;
+  g += `<rect x="300" y="${top - 57}" width="22" height="22" fill="#fff" stroke="#000000" stroke-width="4"/><text x="332" y="${top - 38}" font-size="23" font-weight="600" fill="#000000">Nation (public)</text>`;
   g += `</g>`;
-  const lines = (pts, col, dash) => `<line x1="${XS[0]}" y1="${Y(pts[0].v)}" x2="${XS[1]}" y2="${Y(pts[1].v)}" stroke="${col}" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><line x1="${XS[1]}" y1="${Y(pts[1].v)}" x2="${XS[2]}" y2="${Y(pts[2].v)}" stroke="${col}" stroke-width="5"/>`;
+  const lines = (pts, col) => `<line x1="${XS[0]}" x2="${XS[1]}" y1="${Y(pts[0].v)}" y2="${Y(pts[1].v)}" data-v1="${pts[0].v}" data-v2="${pts[1].v}" stroke="${col}" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><line x1="${XS[1]}" x2="${XS[2]}" y1="${Y(pts[1].v)}" y2="${Y(pts[2].v)}" data-v1="${pts[1].v}" data-v2="${pts[2].v}" stroke="${col}" stroke-width="5"/>`;
   g += `<g class="fx" data-k="ln">${lines(r.natTrend, '#000000')}${lines(r.trend, '#c9910d')}</g>`;
   for (let i = 0; i < 3; i++) {
     const s = r.trend[i], n = r.natTrend[i], scUp = s.v >= n.v;
     const sy = Y(s.v), ny = Y(n.v);
     g += `<g class="pop" data-k="p${i}" style="transform-box:fill-box;transform-origin:center">`;
-    g += `<rect x="${XS[i] - 12}" y="${ny - 12}" width="24" height="24" fill="#fff" stroke="#000000" stroke-width="5"/>`;
-    g += `<circle cx="${XS[i]}" cy="${sy}" r="14" fill="#c9910d" stroke="#fff" stroke-width="3"/>`;
-    g += `<text x="${XS[i]}" y="${scUp ? sy - 26 : sy + 44}" text-anchor="middle" font-size="30" font-weight="800" fill="#8a6508">${s.v}${s.sig ? '*' : ''}</text>`;
-    g += `<text x="${XS[i]}" y="${scUp ? ny + 46 : ny - 24}" text-anchor="middle" font-size="27" font-weight="700" fill="#000000">${n.v}${n.sig ? '*' : ''}</text>`;
+    g += `<rect x="${XS[i] - 12}" y="${ny - 12}" ${yv(n.v, -12)} width="24" height="24" fill="#fff" stroke="#000000" stroke-width="5"/>`;
+    g += `<circle cx="${XS[i]}" cy="${sy}" ${yv(s.v)} r="14" fill="#c9910d" stroke="#fff" stroke-width="3"/>`;
+    g += `<text x="${XS[i]}" y="${scUp ? sy - 26 : sy + 44}" ${yv(s.v, scUp ? -26 : 44)} text-anchor="middle" font-size="30" font-weight="800" fill="#8a6508">${s.v}${s.sig ? '*' : ''}</text>`;
+    g += `<text x="${XS[i]}" y="${scUp ? ny + 46 : ny - 24}" ${yv(n.v, scUp ? 46 : -24)} text-anchor="middle" font-size="27" font-weight="700" fill="#000000">${n.v}${n.sig ? '*' : ''}</text>`;
     g += `</g>`;
   }
-  g += `<text class="fx" data-k="ft" x="90" y="${h + 0}" font-size="21" fill="#555a63"></text></svg>`;
+  g += `</svg>`;
   return g;
+}
+/* zoom a trend chart between its close-up range and NAEP's full 0-500 scale */
+function zoomer(holder) {
+  const svg = holder.querySelector('svg'), d = svg.dataset;
+  const zlo = +d.lo, zhi = +d.hi, top = +d.top, bot = +d.bot;
+  let lo = zlo, hi = zhi, full = false, raf = 0;
+  const draw = () => {
+    const Y = v => bot - (v - lo) / (hi - lo) * (bot - top);
+    const s = (hi - zhi) / (500 - zhi);
+    svg.querySelectorAll('[data-v]').forEach(e => {
+      const y = Y(+e.dataset.v) + (+e.dataset.off);
+      if (e.tagName === 'circle') e.setAttribute('cy', y);
+      else if (e.tagName === 'line') { e.setAttribute('y1', y); e.setAttribute('y2', y); }
+      else e.setAttribute('y', y);
+      if (e.closest('[data-grid]')) { const yy = Y(+e.dataset.v); e.style.visibility = yy < top - 4 || yy > bot + 4 ? 'hidden' : ''; }
+    });
+    svg.querySelectorAll('[data-v1]').forEach(e => { e.setAttribute('y1', Y(+e.dataset.v1)); e.setAttribute('y2', Y(+e.dataset.v2)); });
+    svg.querySelector('[data-grid="z"]').style.opacity = 1 - s;
+    svg.querySelector('[data-grid="f"]').style.opacity = s;
+    svg.querySelector('[data-brk]').style.opacity = 1 - s;
+  };
+  const btn = document.createElement('button');
+  btn.className = 'zbtn'; btn.type = 'button';
+  const label = () => { btn.textContent = full ? '⤡ Zoom in' : '⤢ Zoom out: full 0–500 scale'; svg.querySelector('[data-axl]').textContent = full ? 'Average score, full 0–500 scale' : 'Average score, zoomed in'; };
+  const go = toFull => {
+    full = toFull; label(); cancelAnimationFrame(raf);
+    const lo0 = lo, hi0 = hi, lo1 = full ? 0 : zlo, hi1 = full ? 500 : zhi, t0 = performance.now(), ms = reduce ? 0 : 1400;
+    const f = now => { const p = ms ? Math.min(1, (now - t0) / ms) : 1, e = p < .5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2; lo = lo0 + (lo1 - lo0) * e; hi = hi0 + (hi1 - hi0) * e; draw(); if (p < 1 && svg.isConnected) raf = requestAnimationFrame(f); };
+    raf = requestAnimationFrame(f);
+  };
+  btn.onclick = () => go(!full);
+  label(); holder.appendChild(btn);
+  return { el: btn, out: () => go(true), in: () => go(false) };
 }
 const verb = (sig, now, then, up, dn) => sig ? (now > then ? up : dn) : 'Not significantly different from';
 function statCards(p, r, x, y, w) {
@@ -238,17 +278,19 @@ function statCards(p, r, x, y, w) {
   });
   return out;
 }
-function panel(p, r, caps) {
+function panel(p, r, caps, demo) {
   const holder = box(p, '', 50, 176, 820, 540, trendSVG(r, 820, 540));
   const q = k => holder.querySelector(`[data-k="${k}"]`);
+  const z = zoomer(holder); z.el.classList.add('fx');
   const cards = statCards(p, r, 900, 186, 640);
   const foot = box(p, 'fx', 80, 718, 800, 30, `<span style="font:500 21px/1 'Red Hat Text';color:#555a63">* Significantly different (p &lt; .05) from that group's 2024 result.</span>`);
   const beats = [
     { at: 0, fn: () => on(q('ax')) }, { at: 900, fn: () => on(q('p0')) }, { at: 1800, fn: () => on(q('p1')) },
     { at: 2700, fn: () => on(q('p2'), q('ln'), foot) },
-    { at: 4200, fn: () => on(cards[0]) }, { at: 5200, fn: () => on(cards[1]) }, { at: 6200, fn: () => on(cards[2]) }
+    { at: 4200, fn: () => on(cards[0]) }, { at: 5200, fn: () => on(cards[1]) }, { at: 6200, fn: () => on(cards[2], z.el) }
   ];
   caps.forEach(([at, cap]) => beats.push({ at, cap }));
+  if (demo) demo.forEach(([at, dir, cap]) => beats.push({ at, cap, fn: () => (dir === 'out' ? z.out() : z.in()) }));
   return beats;
 }
 function levelBar(p, x, y, h, center, u, v, s) {
@@ -346,10 +388,13 @@ add('How to read NAEP', 'NAEP Proficient is a demanding bar, not grade level', p
   ] };
 });
 
-add('Grade 4 math', 'Measured against itself, grade 4 math rose', p => ({ dur: 24000, beats: panel(p, R.g4m, [
+add('Grade 4 math', 'Measured against itself, grade 4 math rose', p => ({ dur: 40000, beats: panel(p, R.g4m, [
   [0, 'Compared with the nation, grade 4 math’s 238 was not significantly different from 237.'],
   [8000, 'Compared with South Carolina’s own past, it rose: 238 is higher than 234 in 2022 and 220 in 2000.'],
   [16000, 'The share at or above NAEP Proficient, 40 percent, was greater than in 2022 and in 2000.']
+], [
+  [24000, 'out', 'Zoomed out to NAEP’s full 0–500 scale, the rise from 234 to 238 looks almost flat. Zoomed in, it looked steep.'],
+  [32000, 'in', 'Neither picture is the true size of a change. The significance test, not the slope, says whether it is real. Every trend chart has this zoom button.']
 ]) }));
 
 add('Grade 4 math', 'More fourth graders reached NAEP Proficient in math', p => {
